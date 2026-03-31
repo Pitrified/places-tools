@@ -1,0 +1,1 @@
+"""Test places_tools."""
