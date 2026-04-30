@@ -13,6 +13,7 @@ from loguru import logger as lg
 from places_tools.models.latlng import LatLng
 from places_tools.models.saved_list import SavedList
 from places_tools.models.saved_place import SavedPlace
+from places_tools.takeout.url_utils import extract_place_id_from_url
 
 
 def _parse_feature(feature: dict[str, Any], list_name: str) -> SavedPlace | None:
@@ -28,11 +29,18 @@ def _parse_feature(feature: dict[str, Any], list_name: str) -> SavedPlace | None
     props = feature.get("properties", {})
     geometry = feature.get("geometry", {})
 
-    name = props.get("name") or props.get("Title")
+    # Google Takeout GeoJSON nests the place data under ``location`` for
+    # newer exports; older exports put it at the property top level.
+    nested = props.get("location") or {}
+    name = props.get("name") or props.get("Title") or nested.get("name")
     if not name:
         return None
 
-    url = props.get("google_maps_url") or props.get("Google Maps URL")
+    url = (
+        props.get("google_maps_url")
+        or props.get("Google Maps URL")
+        or props.get("Google Maps URL ")
+    )
 
     location = None
     coords = geometry.get("coordinates")
@@ -42,6 +50,7 @@ def _parse_feature(feature: dict[str, Any], list_name: str) -> SavedPlace | None
 
     return SavedPlace(
         name=name,
+        place_id=extract_place_id_from_url(url),
         url=url,
         location=location,
         list_name=list_name,

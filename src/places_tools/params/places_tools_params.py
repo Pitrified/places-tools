@@ -11,6 +11,7 @@ is used to load different paths and other parameters based on the environment.
 from loguru import logger as lg
 
 from places_tools.metaclasses.singleton import Singleton
+from places_tools.params.cache_params import CacheParams
 from places_tools.params.env_type import EnvType
 from places_tools.params.places_api_params import PlacesApiParams
 from places_tools.params.places_tools_paths import PlacesToolsPaths
@@ -44,6 +45,7 @@ class PlacesToolsParams(metaclass=Singleton):
         self.paths = PlacesToolsPaths(env_type=self.env_type)
         self.sample = SampleParams()
         self.places_api = PlacesApiParams(env_type=self.env_type)
+        self.cache = CacheParams(env_type=self.env_type, paths=self.paths)
 
     def __str__(self) -> str:
         """Return the string representation of the object."""
@@ -51,6 +53,7 @@ class PlacesToolsParams(metaclass=Singleton):
         s += f"\n{self.paths}"
         s += f"\n{self.sample}"
         s += f"\n{self.places_api}"
+        s += f"\n{self.cache}"
         return s
 
     def __repr__(self) -> str:
@@ -71,3 +74,8 @@ def get_places_tools_paths() -> PlacesToolsPaths:
 def get_places_api_params() -> PlacesApiParams:
     """Get the places API params."""
     return get_places_tools_params().places_api
+
+
+def get_cache_params() -> CacheParams:
+    """Get the cache params."""
+    return get_places_tools_params().cache

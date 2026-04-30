@@ -90,11 +90,34 @@ def cluster_by_proximity(
         avg_lng = sum(m.location.lng for m in members) / len(members)  # type: ignore[union-attr]
         center = LatLng(lat=avg_lat, lng=avg_lng)
 
-        # Name from the first member
-        name = members[0].formatted_address or members[0].name
+        # Name from the dominant locality of members, falling back to the
+        # first member's address or display name.
+        name = (
+            _dominant_locality(members)
+            or members[0].formatted_address
+            or members[0].name
+        )
 
         neighbourhoods.append(
             Neighbourhood(name=name, center=center, members=members),
         )
 
     return neighbourhoods
+
+
+def _dominant_locality(places: list[Place]) -> str | None:
+    """Return the most common ``locality`` long_name across ``places``.
+
+    Returns ``None`` if no place exposes a ``locality`` address component.
+    """
+    counts: dict[str, int] = {}
+    for place in places:
+        if not place.address_components:
+            continue
+        for ac in place.address_components:
+            if "locality" in ac.types:
+                counts[ac.long_name] = counts.get(ac.long_name, 0) + 1
+                break
+    if not counts:
+        return None
+    return max(counts.items(), key=lambda kv: kv[1])[0]

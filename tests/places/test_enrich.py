@@ -32,9 +32,10 @@ class TestEnrichSavedPlaces:
             rate_limit_delay=0,
         )
 
-        assert len(result) == 1
-        assert result[0].source_list == "Faves"
-        assert result[0].user_note == "good"
+        assert len(result.enriched) == 1
+        assert result.enriched[0].source_list == "Faves"
+        assert result.enriched[0].user_note == "good"
+        assert result.failed == []
         mock_find.find.assert_not_called()
 
     def test_enrich_resolves_missing_place_id(self) -> None:
@@ -42,7 +43,10 @@ class TestEnrichSavedPlaces:
         mock_find = MagicMock()
         mock_find.find.return_value = "resolved_id"
         mock_details = MagicMock()
-        mock_details.get.return_value = Place(place_id="resolved_id", name="Bordelaise")
+        mock_details.get.return_value = Place(
+            place_id="resolved_id",
+            name="Bordelaise",
+        )
 
         result = enrich_saved_places(
             saved,
@@ -51,10 +55,10 @@ class TestEnrichSavedPlaces:
             rate_limit_delay=0,
         )
 
-        assert len(result) == 1
+        assert len(result.enriched) == 1
         mock_find.find.assert_called_once_with("Bordelaise")
 
-    def test_enrich_skips_not_found(self) -> None:
+    def test_enrich_records_not_found(self) -> None:
         saved = [SavedPlace(name="Ghost")]
         mock_find = MagicMock()
         mock_find.find.side_effect = PlaceNotFoundError("Ghost", "ERROR")
@@ -67,9 +71,11 @@ class TestEnrichSavedPlaces:
             rate_limit_delay=0,
         )
 
-        assert len(result) == 0
+        assert result.enriched == []
+        assert len(result.failed) == 1
+        assert result.failed[0].reason == "not_found"
 
-    def test_enrich_skips_details_error(self) -> None:
+    def test_enrich_records_details_error(self) -> None:
         saved = [SavedPlace(name="Bad", place_id="bad_id")]
         mock_find = MagicMock()
         mock_details = MagicMock()
@@ -82,9 +88,11 @@ class TestEnrichSavedPlaces:
             rate_limit_delay=0,
         )
 
-        assert len(result) == 0
+        assert result.enriched == []
+        assert len(result.failed) == 1
+        assert result.failed[0].reason == "details_error"
 
-    def test_enrich_skips_zero_results(self) -> None:
+    def test_enrich_records_zero_results(self) -> None:
         saved = [SavedPlace(name="Nothing")]
         mock_find = MagicMock()
         mock_find.find.return_value = None
@@ -97,4 +105,6 @@ class TestEnrichSavedPlaces:
             rate_limit_delay=0,
         )
 
-        assert len(result) == 0
+        assert result.enriched == []
+        assert len(result.failed) == 1
+        assert result.failed[0].reason == "zero_results"

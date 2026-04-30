@@ -5,17 +5,19 @@ This parser normalizes both variants into ``SavedPlace`` / ``SavedList``
 models.
 
 Known column mappings:
-    English: Title, Note, URL, Comment
-    Italian: Titolo, Nota, URL, Commento
+    English: Title, Note, URL, Comment, Created, Updated
+    Italian: Titolo, Nota, URL, Commento, Data di creazione, Aggiornato
 """
 
 import csv
+from datetime import datetime
 from pathlib import Path
 
 from loguru import logger as lg
 
 from places_tools.models.saved_list import SavedList
 from places_tools.models.saved_place import SavedPlace
+from places_tools.takeout.url_utils import extract_place_id_from_url
 
 # Maps known header variants to canonical field names.
 _HEADER_MAP: dict[str, str] = {
@@ -24,11 +26,38 @@ _HEADER_MAP: dict[str, str] = {
     "note": "note",
     "url": "url",
     "comment": "note",
+    "created": "saved_at",
+    "updated": "saved_at",
     # Italian
     "titolo": "name",
     "nota": "note",
     "commento": "note",
+    "data di creazione": "saved_at",
+    "aggiornato": "saved_at",
 }
+
+
+def _parse_timestamp(raw: str | None) -> datetime | None:
+    """Parse a Takeout timestamp string into a ``datetime``.
+
+    Accepts ISO-8601 strings (Google Takeout uses this for timestamps).
+    Returns ``None`` if ``raw`` is missing or unparseable.
+
+    Args:
+        raw: Raw cell value from the CSV.
+
+    Returns:
+        Parsed ``datetime`` or ``None``.
+    """
+    if not raw:
+        return None
+    try:
+        # ``datetime.fromisoformat`` in 3.11+ handles a trailing ``Z``.
+        normalised = raw.rstrip().replace("Z", "+00:00")
+        return datetime.fromisoformat(normalised)
+    except ValueError:
+        lg.debug(f"Unparseable timestamp: {raw!r}")
+        return None
 
 
 def _normalize_headers(raw_headers: list[str]) -> dict[int, str]:
@@ -81,6 +110,11 @@ def parse_csv(
         for row in reader:
             fields: dict[str, str] = {}
             for idx, field_name in col_map.items():
+                # First non-empty match for each canonical field wins, so
+                # ``Note`` takes priority over ``Comment`` when both columns
+                # are present.
+                if field_name in fields:
+                    continue
                 if idx < len(row) and row[idx].strip():
                     fields[field_name] = row[idx].strip()
 
@@ -88,12 +122,17 @@ def parse_csv(
             if not name:
                 continue
 
+            url = fields.get("url")
+            saved_at = _parse_timestamp(fields.get("saved_at"))
+
             places.append(
                 SavedPlace(
                     name=name,
-                    url=fields.get("url"),
+                    place_id=extract_place_id_from_url(url),
+                    url=url,
                     note=fields.get("note"),
                     list_name=resolved_name,
+                    saved_at=saved_at,
                 ),
             )
 
