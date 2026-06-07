@@ -11,6 +11,12 @@ dependencies = [
     "python-dotenv>=1.0",
 ]
 
+[project.optional-dependencies]
+webapp = [
+    "fastapi-tools @ git+https://github.com/Pitrified/fastapi-tools@v0.1.0",
+    "python-multipart>=0.0.18",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

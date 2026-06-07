@@ -18,10 +18,10 @@ site/
 
 # app
 instance/
-static/css
-static/js
-static/img
-static/swagger
+# static/css
+# static/js
+# static/img
+# static/swagger
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -185,3 +185,10 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# keep cache module inside src files, python only
+# eg places-tools/src/places_tools/cache/__init__.py
+!src/places_tools/cache/
+!src/places_tools/cache/*.py
+
+# keep static

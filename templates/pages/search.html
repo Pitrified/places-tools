@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Search - Places Tools{% endblock %}
+{% block content %}
+<h1 class="title">Search places</h1>
+
+<form hx-get="/api/search/partial"
+      hx-target="#search-results"
+      hx-trigger="submit, keyup changed delay:300ms from:#q"
+      hx-swap="innerHTML">
+  <div class="field is-grouped">
+    <div class="control is-expanded">
+      <input class="input" type="search" id="q" name="q" placeholder="Keyword (name, address, note)">
+    </div>
+    <div class="control">
+      <input class="input" type="text" name="near" placeholder="lat,lng (optional)">
+    </div>
+    <div class="control">
+      <input class="input" type="number" step="0.1" min="0" name="radius_km" placeholder="radius km">
+    </div>
+    <div class="control">
+      <button class="button is-link" type="submit">Search</button>
+    </div>
+  </div>
+</form>
+
+<div id="search-results" class="mt-4"></div>
+{% endblock %}

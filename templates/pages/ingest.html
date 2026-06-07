@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ingest - Places Tools{% endblock %}
+{% block content %}
+<h1 class="title">Ingest a Google Takeout export</h1>
+<p class="subtitle is-6">Supported: <code>.csv</code>, <code>.json</code>, <code>.geojson</code>.</p>
+
+<form hx-post="/api/ingest/takeout/partial"
+      hx-target="#ingest-result"
+      hx-encoding="multipart/form-data"
+      hx-swap="innerHTML">
+  <div class="field">
+    <label class="label" for="list_name">List name (optional)</label>
+    <div class="control">
+      <input class="input" type="text" id="list_name" name="list_name" placeholder="Want to go">
+    </div>
+  </div>
+  <div class="field">
+    <label class="label" for="file">Takeout file</label>
+    <div class="control">
+      <input class="input" type="file" id="file" name="file" accept=".csv,.json,.geojson" required>
+    </div>
+  </div>
+  <div class="field">
+    <button class="button is-primary" type="submit">Upload</button>
+  </div>
+</form>
+
+<div id="ingest-result" class="mt-4"></div>
+{% endblock %}

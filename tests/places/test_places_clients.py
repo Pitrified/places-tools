@@ -239,5 +239,5 @@ class TestPlaceDetailsClient:
     def test_retry_transport_default(self) -> None:
         """Default sync client comes with a configured timeout."""
         client = PlaceDetailsClient(api_key="fake-key")
-        assert client._http.timeout is not None  # noqa: SLF001
+        assert client._http.timeout is not None
         client.close()

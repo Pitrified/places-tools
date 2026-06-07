@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ place.name }} - Places Tools{% endblock %}
+{% block content %}
+<h1 class="title">{{ place.name }}</h1>
+{% if place.formatted_address %}<p class="subtitle is-6">{{ place.formatted_address }}</p>{% endif %}
+
+<div class="columns">
+  <div class="column is-half">
+    <table class="table is-striped is-fullwidth">
+      <tbody>
+        <tr><th>Place ID</th><td><code>{{ place.place_id }}</code></td></tr>
+        {% if place.rating is not none %}<tr><th>Rating</th><td>{{ place.rating }} ({{ place.user_ratings_total or 0 }})</td></tr>{% endif %}
+        {% if place.price_level is not none %}<tr><th>Price level</th><td>{{ place.price_level }}</td></tr>{% endif %}
+        {% if place.website %}<tr><th>Website</th><td><a href="{{ place.website }}" rel="noopener" target="_blank">{{ place.website }}</a></td></tr>{% endif %}
+        {% if place.phone %}<tr><th>Phone</th><td>{{ place.phone }}</td></tr>{% endif %}
+        {% if place.source_list %}<tr><th>From list</th><td>{{ place.source_list }}</td></tr>{% endif %}
+        {% if place.user_note %}<tr><th>Note</th><td>{{ place.user_note }}</td></tr>{% endif %}
+        {% if place.types %}<tr><th>Types</th><td>{{ place.types | join(", ") }}</td></tr>{% endif %}
+      </tbody>
+    </table>
+    {% if place.editorial_summary %}
+      <p>{{ place.editorial_summary }}</p>
+    {% endif %}
+  </div>
+  <div class="column is-half">
+    {% if place.location %}
+      <div id="map" style="height: 50vh; border-radius: 6px;"></div>
+      <script id="map-data" type="application/json">
+        {{ {"places": [{"name": place.name, "lat": place.location.lat, "lng": place.location.lng}]} | tojson }}
+      </script>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts_extra %}
+{% if place.location %}<script src="/static/js/map.js"></script>{% endif %}
+{% endblock %}

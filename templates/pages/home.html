@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Home - Places Tools{% endblock %}
+{% block content %}
+<h1 class="title">Stored lists</h1>
+{% if not lists %}
+  <p>No lists yet. <a href="/ingest">Ingest a Google Takeout export</a> to get started.</p>
+{% else %}
+  <table class="table is-striped is-fullwidth">
+    <thead>
+      <tr><th>Name</th><th>Places</th><th>Ingested</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for m in lists %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.place_count }}</td>
+          <td><time datetime="{{ m.ingested_at.isoformat() }}">{{ m.ingested_at.strftime("%Y-%m-%d %H:%M") }}</time></td>
+          <td><a class="button is-small is-link" href="/lists/{{ m.list_id }}">Open map</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

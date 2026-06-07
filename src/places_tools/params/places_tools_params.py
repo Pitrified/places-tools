@@ -16,6 +16,7 @@ from places_tools.params.env_type import EnvType
 from places_tools.params.places_api_params import PlacesApiParams
 from places_tools.params.places_tools_paths import PlacesToolsPaths
 from places_tools.params.sample_params import SampleParams
+from places_tools.params.webapp_params import WebappParams
 
 
 class PlacesToolsParams(metaclass=Singleton):
@@ -46,6 +47,10 @@ class PlacesToolsParams(metaclass=Singleton):
         self.sample = SampleParams()
         self.places_api = PlacesApiParams(env_type=self.env_type)
         self.cache = CacheParams(env_type=self.env_type, paths=self.paths)
+        self.webapp = WebappParams(
+            stage=self.env_type.stage,
+            location=self.env_type.location,
+        )
 
     def __str__(self) -> str:
         """Return the string representation of the object."""
@@ -54,6 +59,7 @@ class PlacesToolsParams(metaclass=Singleton):
         s += f"\n{self.sample}"
         s += f"\n{self.places_api}"
         s += f"\n{self.cache}"
+        s += f"\n{self.webapp}"
         return s
 
     def __repr__(self) -> str:
@@ -79,3 +85,8 @@ def get_places_api_params() -> PlacesApiParams:
 def get_cache_params() -> CacheParams:
     """Get the cache params."""
     return get_places_tools_params().cache
+
+
+def get_webapp_params() -> WebappParams:
+    """Get the webapp params."""
+    return get_places_tools_params().webapp

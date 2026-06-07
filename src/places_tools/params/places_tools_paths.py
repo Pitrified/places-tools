@@ -40,6 +40,11 @@ class PlacesToolsPaths:
         self.cache_fol = self.root_fol / "cache"
         # data
         self.data_fol = self.root_fol / "data"
+        # webapp data (json storage for ingested lists/places)
+        self.webapp_data_fol = self.data_fol / "webapp"
+        # webapp templates and static assets
+        self.templates_fol = self.root_fol / "templates"
+        self.static_fol = self.root_fol / "static"
 
     def load_local_config(self) -> None:
         """Load the config for local environment."""
@@ -50,9 +55,12 @@ class PlacesToolsPaths:
     def __str__(self) -> str:
         """Return the string representation of the object."""
         s = "PlacesToolsPaths:\n"
-        s += f"      src_fol: {self.src_fol}\n"
-        s += f"     root_fol: {self.root_fol}\n"
-        s += f"    cache_fol: {self.cache_fol}\n"
-        s += f"     data_fol: {self.data_fol}\n"
+        s += f"          src_fol: {self.src_fol}\n"
+        s += f"         root_fol: {self.root_fol}\n"
+        s += f"        cache_fol: {self.cache_fol}\n"
+        s += f"         data_fol: {self.data_fol}\n"
+        s += f"  webapp_data_fol: {self.webapp_data_fol}\n"
+        s += f"    templates_fol: {self.templates_fol}\n"
+        s += f"       static_fol: {self.static_fol}\n"
 
         return s.rstrip()

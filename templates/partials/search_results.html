@@ -1,0 +1,25 @@
+{% if not hits %}
+  <p class="has-text-grey">No results.</p>
+{% else %}
+  <p class="has-text-grey is-size-7">{{ hits | length }} result(s){% if query %} for "{{ query }}"{% endif %}.</p>
+  <table class="table is-striped is-fullwidth">
+    <thead>
+      <tr><th>Name</th><th>Address</th><th>List</th><th>Distance</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for h in hits %}
+        <tr>
+          <td>{{ h.name }}{% if h.enriched %} <span class="tag is-light is-success">enriched</span>{% endif %}</td>
+          <td>{{ h.address or "" }}</td>
+          <td>{{ h.list_name or "" }}</td>
+          <td>{% if h.distance_km is not none %}{{ "%.2f km" | format(h.distance_km) }}{% endif %}</td>
+          <td>
+            {% if h.place_id and h.enriched %}
+              <a class="button is-small" href="/places/{{ h.place_id }}">Open</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

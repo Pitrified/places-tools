@@ -1,0 +1,8 @@
+{% if ok %}
+  <div class="notification is-success">
+    Ingested <strong>{{ meta.name }}</strong> ({{ meta.place_count }} places).
+    <a class="button is-small is-link ml-3" href="/lists/{{ meta.list_id }}">Open map</a>
+  </div>
+{% else %}
+  <div class="notification is-danger">Error: {{ error }}</div>
+{% endif %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.name }} - Places Tools{% endblock %}
+{% block content %}
+<h1 class="title">{{ meta.name }}</h1>
+<p class="subtitle is-6">{{ meta.place_count }} places &middot; ingested {{ meta.ingested_at.strftime("%Y-%m-%d %H:%M") }}</p>
+
+<div id="map" style="height: 70vh; border-radius: 6px;"></div>
+
+{# Inline JSON payload consumed by app.js (no inline JS execution). #}
+<script id="map-data" type="application/json">
+{{ {
+  "places": [
+    {
+      "name": p.name,
+      "place_id": p.place_id,
+      "lat": p.location.lat if p.location else None,
+      "lng": p.location.lng if p.location else None,
+      "note": p.note,
+      "url": p.url,
+    } for p in saved_list.places
+  ]
+} | tojson }}
+</script>
+{% endblock %}
+{% block scripts_extra %}
+<script src="/static/js/map.js"></script>
+{% endblock %}

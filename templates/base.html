@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config"
+        content='{"selfRequestsOnly":true,"allowScriptTags":false,"allowEval":false,"historyCacheSize":0}'>
+
+  <link rel="stylesheet" href="/vendor/css/bulma.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <title>{% block title %}{{ app_name | default("Places Tools") }}{% endblock %}</title>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="/"><strong>Places Tools</strong></a>
+    </div>
+    <div class="navbar-menu is-active">
+      <div class="navbar-start">
+        <a class="navbar-item {% if active_page == 'home' %}is-active{% endif %}" href="/">Home</a>
+        <a class="navbar-item {% if active_page == 'ingest' %}is-active{% endif %}" href="/ingest">Ingest</a>
+        <a class="navbar-item {% if active_page == 'search' %}is-active{% endif %}" href="/search">Search</a>
+      </div>
+      <div class="navbar-end">
+        {% if user %}
+          <div class="navbar-item">Signed in as <strong>&nbsp;{{ user.name }}</strong></div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="section">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <script src="/vendor/js/htmx.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

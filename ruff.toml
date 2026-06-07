@@ -32,6 +32,13 @@ ignore = [
     "PLR2004", # Magic value used in comparison, consider replacing `NUM` with a constant variable
     "S101",   # Use of assert detected
     "S108",   # Probable insecure usage of temporary file or directory (test fixtures)
+    "SLF001", # Private member accessed: needed to reset Singleton in tests
+    "TC003",  # Move stdlib import into a type-checking block (pytest fixtures need runtime)
+]
+"src/places_tools/webapp/**" = [
+    "TC001",  # Move app import into type-checking block (FastAPI / Pydantic need runtime)
+    "TC002",  # Move third-party import into type-checking block (FastAPI annotations)
+    "TC003",  # Move stdlib import into type-checking block (Pydantic field types)
 ]
 "meta/*" = [
     "INP001", # Implicit namespace package

@@ -4,6 +4,11 @@ The `places_tools.places` package contains HTTP clients for the Google Places AP
 
 Sync and async variants are provided. All clients support context-manager usage and accept a pre-built `httpx` client (handy for testing).
 
+## Credentials
+
+<!-- autogen by google shady helper on cloud console -->
+> To get a Google Maps API key for the Places API, you must go to the Google Cloud Console, create or select a project, and enable billing for that project. Once billing is set up, navigate to the "APIs & Services" section to enable the Places API (or Places API New). After the API is enabled, you can create an API key through the "Credentials" page. It is highly recommended to restrict your API key to specific websites, apps, or IP addresses to prevent unauthorized use.
+
 ## Quick start via factories
 
 The fastest way to get clients wired to project params (API key, cache folder, TTL) is via the factories module:

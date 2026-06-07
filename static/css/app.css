@@ -1,0 +1,4 @@
+/* Places Tools app styles. */
+body { background: #fafafa; }
+.navbar-item.is-active { background: rgba(255,255,255,0.08); }
+#map { width: 100%; }
