@@ -7,7 +7,13 @@ Sync and async variants are provided. All clients support context-manager usage 
 ## Credentials
 
 <!-- autogen by google shady helper on cloud console -->
+
 > To get a Google Maps API key for the Places API, you must go to the Google Cloud Console, create or select a project, and enable billing for that project. Once billing is set up, navigate to the "APIs & Services" section to enable the Places API (or Places API New). After the API is enabled, you can create an API key through the "Credentials" page. It is highly recommended to restrict your API key to specific websites, apps, or IP addresses to prevent unauthorized use.
+
+Useful links for the `trip-me-up` project:
+
+- https://console.cloud.google.com/google/maps-apis/quotas?project=trip-me-up&api=places.googleapis.com&pageState=(%22allQuotasTable%22:(%22c%22:%5B%5D))
+- https://console.cloud.google.com/google/maps-apis/credentials?walkthrough_id=maps--maps_restrict_key&project=trip-me-up
 
 ## Quick start via factories
 
